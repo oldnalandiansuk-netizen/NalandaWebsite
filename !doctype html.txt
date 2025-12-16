@@ -1,237 +1,923 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title>Old Nalandians Association – UK</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Old Nalandians Association UK</title>
+  <meta name="description" content="Old Nalandians Association UK — Connect. Celebrate. Give back." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root{
-      --bg:#fafafa;
-      --surface:#ffffff;
-      --text:#111111;
-      --muted:#6b7280;
-      --line:#e5e7eb;
-      --accent:#c9a227; /* modern gold */
+      --bg:#07060a;
+      --card:#0f0b12;
+      --soft:#15101a;
+      --text:#f5f1f7;
+      --muted:#b9aebf;
+      --line:rgba(255,255,255,.10);
+      --accent:#d4af37;     /* gold */
+      --accent2:#7b1020;    /* maroon */
+      --accent3:#4a0a12;    /* deep maroon */
+      --radius:18px;
+      --shadow: 0 12px 32px rgba(0,0,0,.45);
     }
 
     *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
     body{
-      margin:0;
-      font-family:Inter,system-ui,sans-serif;
-      background:var(--bg);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1000px 600px at 20% -10%, rgba(212,175,55,.14), transparent 60%),
+        radial-gradient(900px 600px at 80% 10%, rgba(123,16,32,.22), transparent 60%),
+        var(--bg);
       color:var(--text);
       line-height:1.55;
     }
-
     a{color:inherit;text-decoration:none}
-    .container{max-width:1200px;margin:auto;padding:0 24px}
+    a:hover{opacity:.92}
+    img{max-width:100%;display:block}
+
+    .container{width:min(1160px, 92vw); margin:0 auto;}
+    .muted{color:var(--muted)}
+    .sr-only{
+      position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+      overflow:hidden;clip:rect(0,0,0,0);border:0;
+    }
+
+    /* Topbar */
+    .topbar{
+      background: rgba(0,0,0,.25);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+    .topbar__inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:.6rem 0; gap:1rem;
+    }
+    .pill{
+      display:inline-flex; align-items:center;
+      padding:.25rem .65rem;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background:rgba(255,255,255,.03);
+      color:var(--muted);
+      font-size:.85rem;
+    }
+    .topbar__links{display:flex; gap:1rem; flex-wrap:wrap;}
+    .topbar__links a{color:var(--muted); font-weight:600}
+    .topbar__links a strong{color:var(--text)}
 
     /* Header */
-    header{
+    .header{
+      position:sticky; top:0; z-index:50;
+      background: rgba(7,6,10,.72);
       border-bottom:1px solid var(--line);
-      background:var(--surface);
+      backdrop-filter: blur(12px);
     }
-    .nav{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      height:72px;
+    .header__inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:.9rem 0; gap:1rem;
     }
-    .logo{
-      font-weight:700;
-      letter-spacing:.2px;
-    }
-    nav ul{
-      list-style:none;
-      display:flex;
-      gap:32px;
-      margin:0;
-      padding:0;
-    }
-    nav a{font-weight:500;color:var(--muted)}
-    nav a:hover{color:var(--text)}
-    .actions a{
-      margin-left:16px;
-      padding:8px 14px;
-      border-radius:8px;
-      font-weight:600;
-    }
-    .btn-primary{
-      background:var(--text);
-      color:white;
-    }
-    .btn-outline{
+
+    .brand{display:flex; align-items:center; gap:.75rem;}
+    .brand__logo{
+      width:46px; height:46px; object-fit:contain;
+      border-radius:12px;
+      background: rgba(255,255,255,.05);
       border:1px solid var(--line);
+      padding:6px;
+      box-shadow: var(--shadow);
+    }
+    .brand__title{font-weight:900; letter-spacing:.3px}
+    .brand__sub{font-size:.85rem; color:var(--muted)}
+
+    /* Nav */
+    .nav{display:flex; align-items:center; gap:.75rem;}
+    .nav__toggle{
+      display:none;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      padding:.55rem .65rem;
+      border-radius:12px;
+      cursor:pointer;
+    }
+    .nav__bars{width:20px; height:2px; background:var(--text); display:block; position:relative;}
+    .nav__bars::before,.nav__bars::after{
+      content:""; position:absolute; left:0; width:20px; height:2px; background:var(--text);
+    }
+    .nav__bars::before{top:-6px}
+    .nav__bars::after{top:6px}
+
+    .nav__menu{
+      list-style:none; display:flex; gap:.9rem; align-items:center;
+      padding:0; margin:0;
+    }
+    .nav__menu > li{position:relative}
+    .nav__menu a{color:var(--muted); font-weight:650}
+    .nav__menu a:hover{color:var(--text)}
+
+    /* Dropdown */
+    .dropdown > a::after{content:" ▾"; color:rgba(255,255,255,.45); font-weight:800}
+    .dropdown__menu{
+      display:none;
+      position:absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      min-width: 220px;
+      padding:.65rem;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background: rgba(7,6,10,.96);
+      box-shadow: var(--shadow);
+    }
+    .dropdown__menu a{
+      display:block;
+      padding:.55rem .65rem;
+      border-radius:12px;
+      color:var(--muted);
+    }
+    .dropdown__menu a:hover{
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+    }
+    .dropdown:hover .dropdown__menu{display:block}
+
+    /* Buttons */
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:.85rem 1.05rem;
+      border-radius:14px;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      color:#13070c;
+      font-weight:900;
+      border:1px solid rgba(212,175,55,.25);
+      box-shadow: var(--shadow);
+      cursor:pointer;
+    }
+    .btn--ghost{
+      background: rgba(255,255,255,.04);
+      border:1px solid var(--line);
+      color:var(--text);
+      box-shadow:none;
+      font-weight:850;
+    }
+    .btn--sm{padding:.55rem .8rem; border-radius:12px; font-weight:900}
+
+    /* Sections */
+    .section{padding:4.2rem 0}
+    .section--alt{
+      background: linear-gradient(180deg, rgba(255,255,255,.02), transparent 65%);
+      border-top:1px solid var(--line);
+      border-bottom:1px solid var(--line);
+    }
+    .section__head{margin-bottom:1.5rem}
+    h1,h2,h3{line-height:1.12; margin:0 0 .6rem 0}
+    h1{font-size:clamp(2rem, 4vw, 3.2rem)}
+    h2{font-size:clamp(1.55rem, 2.4vw, 2.1rem)}
+    h3{font-size:1.1rem}
+    .lead{font-size:1.05rem; color:rgba(245,241,247,.92); max-width:60ch}
+
+    /* Layout */
+    .grid-2{display:grid; gap:1rem; grid-template-columns: repeat(2, minmax(0,1fr));}
+    .grid-3{display:grid; gap:1rem; grid-template-columns: repeat(3, minmax(0,1fr));}
+    .card{
+      border:1px solid var(--line);
+      background: rgba(15,11,18,.72);
+      border-radius: var(--radius);
+      padding: 1.2rem;
     }
 
     /* Hero */
-    .hero{
-      padding:96px 0 72px;
-      background:var(--surface);
+    .hero{padding:3.6rem 0 2rem 0}
+    .hero__grid{
+      display:grid; gap:1.2rem;
+      grid-template-columns: 1.2fr .8fr;
+      align-items:stretch;
     }
-    .hero-grid{
-      display:grid;
-      grid-template-columns:1.2fr .8fr;
-      gap:48px;
-    }
-    h1{
-      font-size:clamp(2.2rem,4vw,3rem);
-      margin-bottom:16px;
-    }
-    .hero p{
-      color:var(--muted);
-      max-width:540px;
-      font-size:1.05rem;
-    }
-    .hero-actions{
-      margin-top:28px;
-      display:flex;
-      gap:16px;
-    }
-
-    .stats{
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:16px;
+    .hero__cta{display:flex; gap:.8rem; flex-wrap:wrap; margin:1.3rem 0}
+    .hero__stats{
+      display:grid; grid-template-columns: repeat(3, minmax(0,1fr));
+      gap:.8rem; margin-top:1.2rem;
     }
     .stat{
-      background:var(--bg);
-      padding:20px;
-      border-radius:12px;
       border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius: var(--radius);
+      padding: .9rem;
     }
-    .stat strong{
-      font-size:1.4rem;
-      display:block;
-    }
-    .stat span{color:var(--muted)}
+    .stat__num{font-weight:900; font-size:1.3rem}
+    .stat__label{color:var(--muted); font-size:.9rem}
 
-    /* Sections */
-    section{
-      padding:72px 0;
+    .hero__panel{
+      border:1px solid var(--line);
+      background: rgba(15,11,18,.8);
+      border-radius: 22px;
+      overflow:hidden;
+      box-shadow: var(--shadow);
     }
-    .section-title{
-      font-size:1.6rem;
-      margin-bottom:12px;
+    .hero__image{
+      height: 250px;
+      background-size: cover;
+      background-position: center;
+      background-color: rgba(255,255,255,.06);
+      position:relative;
     }
-    .section-sub{
+    .hero__image::after{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.55));
+    }
+    .hero__panelBody{padding:1rem}
+    .hero__tag{
+      display:inline-flex;
+      padding:.25rem .55rem;
+      border-radius:999px;
+      border:1px solid rgba(212,175,55,.28);
+      background: rgba(212,175,55,.10);
+      font-weight:850;
+      font-size:.85rem;
+    }
+
+    /* Events */
+    .filters{display:flex; gap:.5rem; flex-wrap:wrap}
+    .chip{
+      padding:.5rem .75rem;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
       color:var(--muted);
-      max-width:640px;
-      margin-bottom:40px;
+      cursor:pointer;
+      font-weight:800;
+    }
+    .chip.is-active{
+      color:var(--text);
+      border-color: rgba(212,175,55,.35);
+      box-shadow: 0 0 0 3px rgba(212,175,55,.10);
+    }
+    .event__meta{
+      display:flex; justify-content:space-between; align-items:center;
+      margin-bottom:.6rem; gap:.8rem;
+    }
+    .badge{
+      display:inline-flex; align-items:center;
+      padding:.25rem .55rem;
+      border-radius:999px;
+      background: rgba(123,16,32,.18);
+      border: 1px solid rgba(123,16,32,.35);
+      color: var(--text);
+      font-size:.85rem;
+      font-weight:900;
+    }
+    .event__actions{display:flex; gap:.6rem; margin-top:1rem; flex-wrap:wrap}
+
+    /* Gallery */
+    .gallery{
+      display:grid; gap:.8rem;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+    }
+    .gallery__item{
+      height: 160px;
+      border-radius: 18px;
+      border:1px solid var(--line);
+      background:
+        radial-gradient(140px 120px at 30% 30%, rgba(212,175,55,.18), transparent 60%),
+        radial-gradient(160px 140px at 70% 60%, rgba(123,16,32,.25), transparent 55%),
+        rgba(255,255,255,.03);
     }
 
-    .grid-3{
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:32px;
-    }
-    .card{
-      background:var(--surface);
-      padding:28px;
+    /* Forms */
+    .form{display:grid; gap:1rem}
+    .form__row{display:grid; gap:1rem; grid-template-columns: repeat(2, minmax(0,1fr))}
+    label{display:grid; gap:.45rem; font-weight:800}
+    input, textarea{
+      width:100%;
+      padding:.85rem .9rem;
       border-radius:14px;
       border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color:var(--text);
+      outline:none;
     }
+    input:focus, textarea:focus{
+      border-color: rgba(212,175,55,.35);
+      box-shadow: 0 0 0 3px rgba(212,175,55,.10);
+    }
+    .form__actions{display:flex; gap:.8rem; align-items:center; flex-wrap:wrap}
 
     /* Footer */
-    footer{
+    .footer{
       border-top:1px solid var(--line);
-      padding:40px 0;
-      color:var(--muted);
-      font-size:.9rem;
+      padding:1.6rem 0;
+      background: rgba(0,0,0,.2);
     }
+    .footer__inner{
+      display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;
+    }
+    .footer__links a{color:var(--muted); margin-left:1rem; font-weight:700}
 
-    @media(max-width:900px){
-      .hero-grid{grid-template-columns:1fr}
+    /* Toast */
+    .toast{
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      background: rgba(15,11,18,.94);
+      border:1px solid var(--line);
+      color: var(--text);
+      padding: .75rem 1rem;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .toast.is-show{opacity: 1; transform: translateX(-50%) translateY(-4px);}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero__grid{grid-template-columns:1fr}
       .grid-3{grid-template-columns:1fr}
-      .stats{grid-template-columns:1fr}
-      nav ul{display:none}
+      .grid-2{grid-template-columns:1fr}
+      .gallery{grid-template-columns: repeat(2, minmax(0,1fr))}
+      .form__row{grid-template-columns:1fr}
+
+      .nav__toggle{display:inline-flex}
+      .nav__menu{
+        position:absolute;
+        right:4vw;
+        top: 70px;
+        flex-direction:column;
+        align-items:stretch;
+        gap:.35rem;
+        padding: .9rem;
+        width: min(360px, 92vw);
+        border-radius: 18px;
+        border:1px solid var(--line);
+        background: rgba(7,6,10,.97);
+        box-shadow: var(--shadow);
+        display:none;
+      }
+      .nav__menu.is-open{display:flex}
+      .dropdown__menu{position:static; display:block; padding:.25rem; margin-top:.25rem; background:transparent; box-shadow:none; border:0}
+      .dropdown > a::after{content:""}
     }
   </style>
 </head>
 
 <body>
-
-<header>
-  <div class="container nav">
-    <div class="logo">Old Nalandians · UK</div>
-    <nav>
-      <ul>
-        <li><a href="#">About</a></li>
-        <li><a href="#">Events</a></li>
-        <li><a href="#">Impact</a></li>
-        <li><a href="#">Community</a></li>
-        <li><a href="#">News</a></li>
-      </ul>
-    </nav>
-    <div class="actions">
-      <a href="#" class="btn-outline">Donate</a>
-      <a href="#" class="btn-primary">Join</a>
-    </div>
-  </div>
-</header>
-
-<section class="hero">
-  <div class="container hero-grid">
-    <div>
-      <h1>A modern alumni network for Nalandians in the UK & Europe</h1>
-      <p>
-        Connecting professionals, supporting education, and delivering
-        measurable community impact through a structured alumni network.
-      </p>
-      <div class="hero-actions">
-        <a class="btn-primary" href="#">Join the network</a>
-        <a class="btn-outline" href="#">View events</a>
-      </div>
-    </div>
-
-    <div class="stats">
-      <div class="stat">
-        <strong>300+</strong>
-        <span>Members</span>
-      </div>
-      <div class="stat">
-        <strong>25+</strong>
-        <span>Annual events</span>
-      </div>
-      <div class="stat">
-        <strong>£50k+</strong>
-        <span>Deployed impact</span>
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <span class="pill">UK & Europe Alumni Network</span>
+      <div class="topbar__links">
+        <a href="#contact"><strong>Contact</strong></a>
+        <a href="#join">Register</a>
+        <a href="#login">Login</a>
       </div>
     </div>
   </div>
-</section>
 
-<section>
-  <div class="container">
-    <h2 class="section-title">What we do</h2>
-    <p class="section-sub">
-      A focused approach to alumni engagement and charitable activity.
-    </p>
+  <!-- Header -->
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a class="brand" href="#top" aria-label="Home">
+        <img class="brand__logo" src="assets/img/noba-crest.png" alt="NOBA UK crest">
+        <div>
+          <div class="brand__title">OLD NALANDIANS · UK</div>
+          <div class="brand__sub">Community • Culture • Giving back</div>
+        </div>
+      </a>
 
-    <div class="grid-3">
+      <nav class="nav" aria-label="Primary navigation">
+        <button class="nav__toggle" aria-expanded="false" aria-controls="navMenu">
+          <span class="sr-only">Toggle menu</span>
+          <span class="nav__bars" aria-hidden="true"></span>
+        </button>
+
+        <ul class="nav__menu" id="navMenu">
+          <li><a href="#top">Home</a></li>
+
+          <li class="dropdown">
+            <a href="#about">About Us</a>
+            <div class="dropdown__menu" role="menu">
+              <a href="#about">Who we are</a>
+              <a href="#committee">Committee</a>
+              <a href="#constitution">Constitution</a>
+            </div>
+          </li>
+
+          <li><a href="#events">Events</a></li>
+
+          <li class="dropdown">
+            <a href="#impact">Charity Programmes</a>
+            <div class="dropdown__menu" role="menu">
+              <a href="#impact">Current programmes</a>
+              <a href="#impact-report">Impact reports</a>
+            </div>
+          </li>
+
+          <li class="dropdown">
+            <a href="#members">Members</a>
+            <div class="dropdown__menu" role="menu">
+              <a href="#join">Membership</a>
+              <a href="#members">Member benefits</a>
+            </div>
+          </li>
+
+          <li><a href="#hub">Nalanda Hub</a></li>
+          <li><a href="#shop">Shop</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a class="btn btn--sm" href="#join">Register</a></li>
+          <li><a class="btn btn--sm btn--ghost" href="#donate">Donate</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" aria-label="Hero">
+    <div class="container hero__grid">
+      <div>
+        <h1>Connect. Celebrate. Give back.</h1>
+        <p class="lead">
+          Old Nalandians Association UK — bringing alumni together across the UK & Europe through fellowship,
+          events, and community impact.
+        </p>
+
+        <div class="hero__cta">
+          <a class="btn" href="#join">Become a member</a>
+          <a class="btn btn--ghost" href="#events">Upcoming events</a>
+        </div>
+
+        <div class="hero__stats" role="list">
+          <div class="stat" role="listitem">
+            <div class="stat__num">100+</div>
+            <div class="stat__label">Active members</div>
+          </div>
+          <div class="stat" role="listitem">
+            <div class="stat__num">12+</div>
+            <div class="stat__label">Events per year</div>
+          </div>
+          <div class="stat" role="listitem">
+            <div class="stat__num">£10k+</div>
+            <div class="stat__label">Raised for causes</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero__panel">
+        <div class="hero__image" role="img" aria-label="Alumni gathering photo"
+             style="background-image:url('assets/img/hero.jpg');"></div>
+        <div class="hero__panelBody">
+          <span class="hero__tag">Next highlight</span>
+          <h3 style="margin-top:.7rem;">Annual Dinner & Networking Night</h3>
+          <p class="muted" style="margin:.25rem 0 1rem 0;">London • Date TBC</p>
+          <a class="btn btn--sm" href="#events">View details</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section__head">
+        <h2>About ONA UK</h2>
+        <p class="muted">Modern layout, same identity — crest, maroon & gold, and a formal alumni tone.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Mission</h3>
+          <p>Unite Old Nalandians living and working in the UK & Europe, promoting fellowship and community support.</p>
+        </div>
+        <div class="card">
+          <h3>Community</h3>
+          <p>Networking, mentorship, family gatherings, and cultural connection across generations.</p>
+        </div>
+        <div class="card">
+          <h3>Governance</h3>
+          <p>Clear membership, clear events, and clear impact reporting—simple and transparent.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Committee -->
+  <section class="section section--alt" id="committee">
+    <div class="container">
+      <div class="section__head">
+        <h2>Committee</h2>
+        <p class="muted">Add names, roles, and photos (optional).</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card"><h3>President</h3><p class="muted">Name</p></div>
+        <div class="card"><h3>Secretary</h3><p class="muted">Name</p></div>
+        <div class="card"><h3>Treasurer</h3><p class="muted">Name</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Events -->
+  <section class="section" id="events">
+    <div class="container">
+      <div class="section__head" style="display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;">
+        <div>
+          <h2>Events</h2>
+          <p class="muted">A cleaner, modern events grid with quick filters.</p>
+        </div>
+        <div class="filters" aria-label="Event filters">
+          <button class="chip is-active" data-filter="all">All</button>
+          <button class="chip" data-filter="networking">Networking</button>
+          <button class="chip" data-filter="fundraiser">Fundraiser</button>
+          <button class="chip" data-filter="family">Family</button>
+        </div>
+      </div>
+
+      <div class="grid-3" id="eventGrid">
+        <article class="card event" data-type="networking">
+          <div class="event__meta">
+            <span class="badge">Networking</span>
+            <span class="muted">London • Date TBC</span>
+          </div>
+          <h3>Annual Dinner & Networking</h3>
+          <p>Meet alumni, build connections, and celebrate the year together.</p>
+          <div class="event__actions">
+            <a class="btn btn--sm" href="#join">Register interest</a>
+            <button class="btn btn--sm btn--ghost" data-toast="Saved">Save</button>
+          </div>
+        </article>
+
+        <article class="card event" data-type="fundraiser">
+          <div class="event__meta">
+            <span class="badge">Fundraiser</span>
+            <span class="muted">City • Date TBC</span>
+          </div>
+          <h3>Charity Sports Day</h3>
+          <p>Friendly competition and a meaningful cause.</p>
+          <div class="event__actions">
+            <a class="btn btn--sm" href="#donate">Sponsor</a>
+            <button class="btn btn--sm btn--ghost" data-toast="Saved">Save</button>
+          </div>
+        </article>
+
+        <article class="card event" data-type="family">
+          <div class="event__meta">
+            <span class="badge">Family</span>
+            <span class="muted">City • Date TBC</span>
+          </div>
+          <h3>Family Picnic</h3>
+          <p>A relaxed afternoon with games, food, and community.</p>
+          <div class="event__actions">
+            <a class="btn btn--sm btn--ghost" href="#contact">Ask details</a>
+            <button class="btn btn--sm btn--ghost" data-toast="Saved">Save</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Charity / Impact -->
+  <section class="section section--alt" id="impact">
+    <div class="container">
+      <div class="section__head">
+        <h2>Charity Programmes</h2>
+        <p class="muted">Show outcomes simply (what we did, what it cost, what changed).</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Current programmes</h3>
+          <ul class="muted" style="margin:.75rem 0 1rem 1.1rem;">
+            <li>Education support & mentoring</li>
+            <li>Community wellbeing initiatives</li>
+            <li>Culture & heritage programmes</li>
+          </ul>
+          <a class="btn btn--sm" href="#donate">Support a project</a>
+        </div>
+
+        <div class="card" id="impact-report">
+          <h3>Impact report</h3>
+          <p class="muted">Upload a PDF or write a short annual update here.</p>
+          <a class="btn btn--sm btn--ghost" href="#contact">Send report</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Members -->
+  <section class="section" id="members">
+    <div class="container">
+      <div class="section__head">
+        <h2>Membership</h2>
+        <p class="muted">Simple join flow now. Later: member portal + directory + payments.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Benefits</h3>
+          <p class="muted">Access events, networking, and community updates.</p>
+        </div>
+        <div class="card">
+          <h3>Eligibility</h3>
+          <p class="muted">Old Nalandians and eligible associates in the UK & Europe.</p>
+        </div>
+        <div class="card">
+          <h3>Fees</h3>
+          <p class="muted">Replace this block with your current fee structure.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nalanda Hub -->
+  <section class="section section--alt" id="hub">
+    <div class="container">
+      <div class="section__head">
+        <h2>Nalanda Hub</h2>
+        <p class="muted">Use this for news, announcements, and alumni updates.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Announcement</h3>
+          <p class="muted">Add your latest update here.</p>
+        </article>
+        <article class="card">
+          <h3>Spotlight</h3>
+          <p class="muted">Feature an alumnus / achievement.</p>
+        </article>
+        <article class="card">
+          <h3>Community</h3>
+          <p class="muted">Links to groups, photos, and posts.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop -->
+  <section class="section" id="shop">
+    <div class="container">
+      <div class="section__head">
+        <h2>Shop</h2>
+        <p class="muted">Add merch cards now; connect checkout later.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card"><h3>Cap</h3><p class="muted">£—</p><a class="btn btn--sm" href="#contact">Enquire</a></div>
+        <div class="card"><h3>T-Shirt</h3><p class="muted">£—</p><a class="btn btn--sm" href="#contact">Enquire</a></div>
+        <div class="card"><h3>Badge</h3><p class="muted">£—</p><a class="btn btn--sm" href="#contact">Enquire</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="section section--alt" id="gallery">
+    <div class="container">
+      <div class="section__head">
+        <h2>Gallery</h2>
+        <p class="muted">Replace placeholders with real event photos.</p>
+      </div>
+      <div class="gallery">
+        <div class="gallery__item"></div>
+        <div class="gallery__item"></div>
+        <div class="gallery__item"></div>
+        <div class="gallery__item"></div>
+        <div class="gallery__item"></div>
+        <div class="gallery__item"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Join -->
+  <section class="section" id="join">
+    <div class="container">
+      <div class="section__head">
+        <h2>Register</h2>
+        <p class="muted">This is a demo form. Connect it to email/CMS later.</p>
+      </div>
+
       <div class="card">
-        <h3>Professional Network</h3>
-        <p>Structured events and collaboration across industries.</p>
-      </div>
-      <div class="card">
-        <h3>Education & Mentorship</h3>
-        <p>Supporting students and young professionals through guidance.</p>
-      </div>
-      <div class="card">
-        <h3>Charitable Impact</h3>
-        <p>Transparent, outcome-driven community initiatives.</p>
+        <form class="form" id="joinForm">
+          <div class="form__row">
+            <label>
+              Full name
+              <input name="name" required placeholder="e.g., S. Perera" />
+            </label>
+            <label>
+              Email
+              <input name="email" type="email" required placeholder="you@example.com" />
+            </label>
+          </div>
+
+          <div class="form__row">
+            <label>
+              City
+              <input name="city" placeholder="e.g., London" />
+            </label>
+            <label>
+              Years at Nalanda
+              <input name="years" placeholder="e.g., 2002–2010" />
+            </label>
+          </div>
+
+          <label>
+            Message (optional)
+            <textarea name="message" rows="4" placeholder="Anything you'd like us to know…"></textarea>
+          </label>
+
+          <div class="form__actions">
+            <button class="btn" type="submit">Submit</button>
+            <span class="muted" id="joinNote">We’ll reply with next steps.</span>
+          </div>
+        </form>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<footer>
-  <div class="container">
-    © 2025 Old Nalandians Association UK · Constitution · Privacy
-  </div>
-</footer>
+  <!-- Login placeholder -->
+  <section class="section section--alt" id="login">
+    <div class="container">
+      <div class="section__head">
+        <h2>Login</h2>
+        <p class="muted">Placeholder section (if you’re not using a CMS yet).</p>
+      </div>
+      <div class="card">
+        <p class="muted">When you’re ready, connect this to WordPress/Webflow member area or a custom portal.</p>
+      </div>
+    </div>
+  </section>
 
+  <!-- Donate -->
+  <section class="section" id="donate">
+    <div class="container">
+      <div class="section__head">
+        <h2>Donate</h2>
+        <p class="muted">Replace the button link with your payment page (JustGiving/Stripe/etc.).</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>One-off donation</h3>
+          <p class="muted">Quick support for the most urgent priorities.</p>
+          <a class="btn btn--sm" href="#">Donate</a>
+        </div>
+        <div class="card">
+          <h3>Become a sponsor</h3>
+          <p class="muted">Support an event or annual campaign.</p>
+          <a class="btn btn--sm btn--ghost" href="#contact">Talk to us</a>
+        </div>
+        <div class="card">
+          <h3>Volunteer</h3>
+          <p class="muted">Help with events, mentoring, comms, or projects.</p>
+          <a class="btn btn--sm btn--ghost" href="#contact">Volunteer</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Constitution -->
+  <section class="section section--alt" id="constitution">
+    <div class="container">
+      <div class="section__head">
+        <h2>Constitution</h2>
+        <p class="muted">Link your PDF here.</p>
+      </div>
+      <div class="card">
+        <p class="muted">Add: “Download Constitution” button linking to your hosted PDF.</p>
+        <a class="btn btn--sm btn--ghost" href="#">Download</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section__head">
+        <h2>Contact</h2>
+        <p class="muted">Replace with your official email + social links.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Email</h3>
+          <p class="muted">admin@oldnalandians.co.uk</p>
+          <h3 style="margin-top:1rem;">Social</h3>
+          <div style="display:flex;gap:.8rem;flex-wrap:wrap">
+            <a class="btn btn--sm btn--ghost" href="#">Facebook</a>
+            <a class="btn btn--sm btn--ghost" href="#">Instagram</a>
+            <a class="btn btn--sm btn--ghost" href="#">YouTube</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Newsletter</h3>
+          <p class="muted">Get event updates and community news.</p>
+          <form class="form" id="newsletterForm">
+            <label>
+              Email
+              <input name="email" type="email" required placeholder="you@example.com" />
+            </label>
+            <div class="form__actions">
+              <button class="btn btn--sm" type="submit">Subscribe</button>
+              <span class="muted" id="newsNote">No spam.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="muted">© <span id="year"></span> Old Nalandians Association UK</div>
+      <div class="footer__links">
+        <a href="#top">Back to top</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Mobile nav
+    const toggle = document.querySelector(".nav__toggle");
+    const menu = document.querySelector("#navMenu");
+
+    if (toggle && menu) {
+      toggle.addEventListener("click", () => {
+        const isOpen = menu.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      menu.querySelectorAll("a").forEach(a => {
+        a.addEventListener("click", () => {
+          menu.classList.remove("is-open");
+          toggle.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
+
+    // Event filter
+    const chips = document.querySelectorAll(".chip");
+    const events = document.querySelectorAll(".event");
+
+    chips.forEach(chip => {
+      chip.addEventListener("click", () => {
+        chips.forEach(c => c.classList.remove("is-active"));
+        chip.classList.add("is-active");
+
+        const type = chip.dataset.filter;
+        events.forEach(card => {
+          const match = type === "all" || card.dataset.type === type;
+          card.style.display = match ? "block" : "none";
+        });
+      });
+    });
+
+    // Toast
+    const toast = document.querySelector("#toast");
+    function showToast(msg) {
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add("is-show");
+      window.clearTimeout(showToast._t);
+      showToast._t = window.setTimeout(() => toast.classList.remove("is-show"), 1400);
+    }
+    document.querySelectorAll("[data-toast]").forEach(btn => {
+      btn.addEventListener("click", () => showToast(btn.dataset.toast));
+    });
+
+    // Forms (demo behavior)
+    const joinForm = document.querySelector("#joinForm");
+    const joinNote = document.querySelector("#joinNote");
+    if (joinForm && joinNote) {
+      joinForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        joinNote.textContent = "Thanks — received (demo). Connect this to email/CMS next.";
+        showToast("Submitted");
+        joinForm.reset();
+      });
+    }
+
+    const newsletterForm = document.querySelector("#newsletterForm");
+    const newsNote = document.querySelector("#newsNote");
+    if (newsletterForm && newsNote) {
+      newsletterForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        newsNote.textContent = "Subscribed (demo). Connect to Mailchimp/Brevo later.";
+        showToast("Subscribed");
+        newsletterForm.reset();
+      });
+    }
+
+    // Footer year
+    document.querySelector("#year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
